@@ -2,7 +2,7 @@ const mongoose = require("mongoose");
 const path = require("path");
 const fs = require("fs");
 
-const Application = require("../models/Application");
+const Application = require("../models/application");
 const Job = require("../models/Job");
 const User = require("../models/user");
 
