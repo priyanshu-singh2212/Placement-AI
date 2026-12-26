@@ -4,7 +4,7 @@ const crypto = require("crypto");
 
 const User = require("../models/user");
 const Job = require("../models/Job");
-const Application = require("../models/Application");
+const Application = require("../models/application");
 const StudentProfile = require("../models/StudentProfile");
 const AdminInvitation = require("../models/adminInvitation");
 
