@@ -4,7 +4,7 @@ An AI-powered recruitment and placement management system connecting students, r
 
 ## About the Project
 
-**platform.AI** is a MERN-stack web application designed to simplify the recruitment and placement process.
+**Placement.AI** is a MERN-stack web application designed to simplify the recruitment and placement process.
 
 The platform provides separate dashboards and features for Students, Recruiters, Admins, and Super Admins. It combines recruitment management tools with AI-powered features to help students prepare for jobs and help recruiters manage hiring activities.
 
@@ -423,4 +423,4 @@ Make sure the backend CORS configuration allows the deployed frontend domain.
 
 GitHub: https://github.com/priyanshu-singh2212/Placement-AI
 
-**platform.AI – Making Recruitment Smarter with Artificial Intelligence**
+**Placement.AI – Making Recruitment Smarter with Artificial Intelligence**
