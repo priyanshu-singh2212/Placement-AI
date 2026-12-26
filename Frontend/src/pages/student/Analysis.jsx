@@ -1,0 +1,266 @@
+
+import Ring from '../../components/Ring';
+import useAI from '../../components/useAI';
+
+const List = ({ title, items, color = 'slate' }) => {
+  const colors = {
+    slate: 'bg-slate-50 border-slate-200 text-slate-800',
+    green: 'bg-green-50 border-green-100 text-green-800',
+    red: 'bg-red-50 border-red-100 text-red-800',
+    blue: 'bg-blue-50 border-blue-100 text-blue-800',
+    amber: 'bg-amber-50 border-amber-100 text-amber-800',
+  };
+
+  return (
+    <section className="panel">
+      <h3 className="text-lg font-bold text-slate-800">
+        {title}
+      </h3>
+
+      {items?.length > 0 ? (
+        <ul className="mt-4 space-y-3">
+          {items.map((item, index) => (
+            <li
+              key={index}
+              className={`flex items-start gap-3 rounded-lg border p-3 text-sm leading-6 ${colors[color] || colors.slate}`}
+            >
+              <span className="mt-0.5 font-bold">✓</span>
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p className="mt-3 text-sm text-slate-500">
+          Nothing listed.
+        </p>
+      )}
+    </section>
+  );
+};
+
+const getScoreLabel = (score) => {
+  if (score >= 85) return 'Excellent';
+  if (score >= 70) return 'Good';
+  if (score >= 50) return 'Needs Improvement';
+  return 'Needs More Work';
+};
+
+export default function Analysis() {
+  const {
+    data: a,
+    loading,
+    busy,
+    run,
+  } = useAI('/ai/resume-analysis', 'analysis');
+
+  if (loading) {
+    return (
+      <div className="panel py-12 text-center">
+        <p className="text-slate-600">
+          Loading your resume analysis...
+        </p>
+      </div>
+    );
+  }
+
+  const score = Number(a?.atsScore) || 0;
+
+  return (
+    <div className="space-y-8">
+      {/* Header */}
+      <section className="rounded-2xl bg-ink p-8 text-white">
+        <p className="text-sm font-semibold uppercase tracking-wider text-slate-300">
+          AI Career Preparation
+        </p>
+
+        <h1 className="mt-3 text-3xl font-bold md:text-4xl">
+          AI Resume Analysis
+        </h1>
+
+        <p className="mt-3 max-w-2xl leading-7 text-slate-300">
+          Understand how your resume performs, identify your
+          strengths and discover areas where you can improve
+          your chances of getting shortlisted.
+        </p>
+
+        <button
+          type="button"
+          className="mt-6 rounded-lg bg-cobalt px-6 py-3 font-semibold text-white transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60"
+          disabled={busy}
+          onClick={run}
+        >
+          {busy
+            ? 'Analysing your resume...'
+            : a
+              ? 'Analyse Resume Again'
+              : 'Analyse My Resume'}
+        </button>
+      </section>
+
+      {/* Instructions */}
+      <section className="rounded-xl border border-blue-100 bg-blue-50 p-5">
+        <h2 className="font-bold text-slate-800">
+          Before You Start
+        </h2>
+
+        <p className="mt-2 text-sm leading-6 text-slate-600">
+          Upload a text-based PDF resume from your Profile & Resume
+          page before starting the analysis. Saved results are
+          reused until your resume changes.
+        </p>
+      </section>
+
+      {/* Empty State */}
+      {!a && !busy && (
+        <section className="panel py-12 text-center">
+          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-blue-50 text-2xl">
+            📄
+          </div>
+
+          <h2 className="mt-4 text-xl font-bold text-slate-800">
+            Your Resume Analysis Awaits
+          </h2>
+
+          <p className="mx-auto mt-2 max-w-lg text-sm leading-6 text-slate-600">
+            Analyse your resume to receive an ATS score,
+            skill insights and personalised improvement
+            recommendations.
+          </p>
+        </section>
+      )}
+
+      {/* Loading State */}
+      {busy && (
+        <section className="panel text-center">
+          <p className="font-semibold text-cobalt">
+            AI is analysing your resume...
+          </p>
+
+          <p className="mt-2 text-sm text-slate-500">
+            This may take a minute. Please keep this page open.
+          </p>
+        </section>
+      )}
+
+      {/* Analysis Results */}
+      {a && (
+        <>
+          {/* ATS Score */}
+          <section className="panel">
+            <div className="flex flex-wrap items-center gap-6">
+              <Ring
+                value={score}
+                label="ATS Score"
+              />
+
+              <div className="min-w-0 flex-1">
+                <p className="text-sm font-semibold uppercase tracking-wide text-cobalt">
+                  Resume Performance
+                </p>
+
+                <h2 className="mt-2 text-2xl font-bold text-slate-800">
+                  {getScoreLabel(score)}
+                </h2>
+
+                <p className="mt-3 leading-7 text-slate-600">
+                  {a.summary || 'Your resume analysis is ready.'}
+                </p>
+
+                {a.analyzedAt && (
+                  <p className="mt-3 text-sm text-slate-500">
+                    Analysed on{' '}
+                    {new Date(a.analyzedAt).toLocaleString()}
+                  </p>
+                )}
+              </div>
+            </div>
+          </section>
+
+          {/* Skills */}
+          <section>
+            <div className="mb-4">
+              <h2 className="text-xl font-bold text-slate-800">
+                Skills Assessment
+              </h2>
+
+              <p className="mt-1 text-sm text-slate-500">
+                Skills identified by AI in your resume.
+              </p>
+            </div>
+
+            <div className="grid gap-4 md:grid-cols-2">
+              <List
+                title="Technical Skills"
+                items={a.technicalSkills}
+                color="blue"
+              />
+
+              <List
+                title="Soft Skills"
+                items={a.softSkills}
+                color="green"
+              />
+            </div>
+          </section>
+
+          {/* Strengths and Weaknesses */}
+          <section>
+            <div className="mb-4">
+              <h2 className="text-xl font-bold text-slate-800">
+                Resume Evaluation
+              </h2>
+
+              <p className="mt-1 text-sm text-slate-500">
+                Understand what is working well and what needs attention.
+              </p>
+            </div>
+
+            <div className="grid gap-4 md:grid-cols-2">
+              <List
+                title="Your Strengths"
+                items={a.strengths}
+                color="green"
+              />
+
+              <List
+                title="Areas to Improve"
+                items={a.weaknesses}
+                color="red"
+              />
+            </div>
+          </section>
+
+          {/* Missing Information */}
+          <section>
+            <List
+              title="Missing Information"
+              items={a.missingInformation}
+              color="amber"
+            />
+          </section>
+
+          {/* Suggestions */}
+          <section>
+            <List
+              title="AI Improvement Suggestions"
+              items={a.improvementSuggestions}
+              color="blue"
+            />
+          </section>
+
+          {/* Footer */}
+          <section className="rounded-xl border border-blue-100 bg-blue-50 p-5">
+            <h3 className="font-bold text-slate-800">
+              Keep Improving Your Resume
+            </h3>
+
+            <p className="mt-2 text-sm leading-6 text-slate-600">
+              Apply the suggestions above, update your resume
+              and analyse it again to review your improvements.
+            </p>
+          </section>
+        </>
+      )}
+    </div>
+  );
+}
