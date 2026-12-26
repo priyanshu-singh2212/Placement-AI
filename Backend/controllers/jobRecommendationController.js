@@ -1,6 +1,6 @@
 const StudentProfile = require("../models/StudentProfile");
 const Job = require("../models/Job");
-const Application = require("../models/Application");
+const Application = require("../models/application");
 const JobRecommendation = require("../models/JobRecommendation");
 const ai = require("../config/gemini");
 
