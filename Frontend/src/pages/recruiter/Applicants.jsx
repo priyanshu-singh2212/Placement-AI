@@ -124,57 +124,70 @@ export default function Applicants() {
 
   const total = applications.length;
   const pending = applications.filter((a) => a.status === 'Pending').length;
-  const shortlisted = applications.filter((a) => a.status === 'Shortlisted').length;
-  const selected = applications.filter((a) => a.status === 'Selected').length;
+  const shortlisted = applications.filter(
+    (a) => a.status === 'Shortlisted'
+  ).length;
+  const selected = applications.filter(
+    (a) => a.status === 'Selected'
+  ).length;
 
   return (
-    <div className="space-y-6">
+    <div className="w-full min-w-0 space-y-5 sm:space-y-6">
       <Link
         to="/recruiter/jobs"
-        className="inline-flex items-center gap-2 font-semibold text-cobalt hover:underline"
+        className="inline-flex items-center gap-2 text-sm font-semibold text-cobalt hover:underline sm:text-base"
       >
         ← Back to My Jobs
       </Link>
 
-      <section className="rounded-2xl bg-ink p-7 text-white">
-        <p className="text-sm font-semibold uppercase tracking-wider text-slate-300">
+      {/* Page Header */}
+      <section className="min-w-0 rounded-2xl bg-ink p-5 text-white sm:p-7">
+        <p className="text-xs font-semibold uppercase tracking-wider text-slate-300 sm:text-sm">
           Recruiter Workspace
         </p>
 
-        <h1 className="mt-3 text-3xl font-bold">Applicants</h1>
+        <h1 className="mt-3 text-2xl font-bold sm:text-3xl">
+          Applicants
+        </h1>
 
-        <p className="mt-2 text-slate-300">
+        <p className="mt-2 break-words text-sm text-slate-300 sm:text-base">
           {data.job?.title
             ? `Applications received for ${data.job.title}`
             : 'Review candidates and manage their application status.'}
         </p>
       </section>
 
-      <section className="grid grid-cols-2 gap-4 md:grid-cols-4">
+      {/* Statistics */}
+      <section className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-4">
         {[
           ['Total Applicants', total, 'text-cobalt'],
           ['Pending', pending, 'text-amber-600'],
           ['Shortlisted', shortlisted, 'text-blue-600'],
           ['Selected', selected, 'text-green-600'],
         ].map(([label, number, color]) => (
-          <div key={label} className="panel">
-            <p className="text-sm text-slate-500">{label}</p>
-            <p className={`mt-2 text-3xl font-bold ${color}`}>{number}</p>
+          <div key={label} className="panel min-w-0 p-4 sm:p-5">
+            <p className="break-words text-xs text-slate-500 sm:text-sm">
+              {label}
+            </p>
+            <p className={`mt-2 text-2xl font-bold sm:text-3xl ${color}`}>
+              {number}
+            </p>
           </div>
         ))}
       </section>
 
-      <section className="space-y-4">
-        <h2 className="text-xl font-bold text-slate-800">
+      {/* Applications */}
+      <section className="min-w-0 space-y-4">
+        <h2 className="text-lg font-bold text-slate-800 sm:text-xl">
           Candidate Applications
         </h2>
 
         {!applications.length && (
-          <div className="panel py-12 text-center">
-            <h3 className="text-xl font-bold text-slate-800">
+          <div className="panel py-10 text-center sm:py-12">
+            <h3 className="text-lg font-bold text-slate-800 sm:text-xl">
               No applicants yet
             </h3>
-            <p className="mt-2 text-slate-500">
+            <p className="mt-2 text-sm text-slate-500">
               Applications will appear here when students apply for this job.
             </p>
           </div>
@@ -186,14 +199,18 @@ export default function Applicants() {
           const hasResume = Boolean(application.resume);
 
           return (
-            <article key={application._id} className="panel space-y-4">
-              <div className="flex flex-wrap items-start justify-between gap-4">
-                <div>
-                  <h3 className="text-lg font-bold text-slate-800">
+            <article
+              key={application._id}
+              className="panel min-w-0 space-y-4 p-4 sm:p-6"
+            >
+              {/* Candidate Information */}
+              <div className="flex min-w-0 flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+                <div className="min-w-0">
+                  <h3 className="break-words text-base font-bold text-slate-800 sm:text-lg">
                     {student?.name || 'Deleted user'}
                   </h3>
 
-                  <p className="mt-1 text-sm text-slate-500">
+                  <p className="mt-1 break-all text-sm text-slate-500">
                     {student?.email || 'Email unavailable'}
                   </p>
 
@@ -218,7 +235,7 @@ export default function Applicants() {
                 </div>
 
                 <span
-                  className={`rounded-full px-3 py-1 text-xs font-semibold ${
+                  className={`w-fit shrink-0 rounded-full px-3 py-1 text-xs font-semibold ${
                     statusStyles[application.status] || statusStyles.Pending
                   }`}
                 >
@@ -226,13 +243,14 @@ export default function Applicants() {
                 </span>
               </div>
 
-              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-4">
-                <label className="flex items-center gap-2 text-sm font-medium text-slate-600">
-                  Application Status
+              {/* Status and Details Actions */}
+              <div className="flex min-w-0 flex-col gap-3 border-t border-slate-100 pt-4 sm:flex-row sm:items-center sm:justify-between">
+                <label className="flex min-w-0 flex-col gap-2 text-sm font-medium text-slate-600 sm:flex-row sm:items-center">
+                  <span>Application Status</span>
 
                   <select
                     aria-label={`Status for ${student?.name || 'applicant'}`}
-                    className="input w-auto"
+                    className="input w-full sm:w-auto"
                     value={application.status}
                     disabled={updating === application._id}
                     onChange={(event) =>
@@ -249,31 +267,32 @@ export default function Applicants() {
 
                 <button
                   type="button"
-                  className="font-semibold text-cobalt hover:underline"
+                  className="w-full rounded-lg border border-cobalt px-4 py-2 text-sm font-semibold text-cobalt transition hover:bg-blue-50 sm:w-auto sm:border-0 sm:px-2"
                   onClick={() => setOpen(expanded ? null : application._id)}
                 >
                   {expanded ? 'Hide Details' : 'View Details'}
                 </button>
               </div>
 
+              {/* Expanded Details */}
               {expanded && (
-                <div className="space-y-3 rounded-xl bg-slate-50 p-4">
+                <div className="min-w-0 space-y-4 rounded-xl bg-slate-50 p-3 sm:p-4">
                   <div>
                     <p className="text-sm font-bold text-slate-700">
                       Cover Letter
                     </p>
-                    <p className="mt-1 whitespace-pre-wrap text-sm text-slate-600">
+                    <p className="mt-1 whitespace-pre-wrap break-words text-sm text-slate-600">
                       {application.coverLetter || 'No cover letter provided.'}
                     </p>
                   </div>
 
-                  <div>
+                  <div className="min-w-0">
                     <p className="text-sm font-bold text-slate-700">
                       Resume
                     </p>
 
                     {hasResume ? (
-                      <div className="mt-2 flex flex-wrap items-center gap-3">
+                      <div className="mt-2 flex min-w-0 flex-col gap-3 sm:flex-row sm:items-center">
                         <p className="break-all text-sm text-slate-600">
                           {application.resume.split('/').pop().split('?')[0]}
                         </p>
@@ -282,7 +301,7 @@ export default function Applicants() {
                           type="button"
                           disabled={downloading === application._id}
                           onClick={() => downloadResume(application)}
-                          className="rounded-lg bg-cobalt px-4 py-2 text-sm font-semibold text-white transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60"
+                          className="w-full rounded-lg bg-cobalt px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
                         >
                           {downloading === application._id
                             ? 'Downloading...'

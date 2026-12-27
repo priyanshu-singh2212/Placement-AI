@@ -1,15 +1,179 @@
-@tailwind base; @tailwind components; @tailwind utilities;
-body { @apply bg-paper font-sans text-ink antialiased; }
-h1, h2, h3 { @apply font-display tracking-tight; }
-progress { accent-color: #2F4BFF; height: 0.6rem; }
-:focus-visible { outline: 3px solid #2F4BFF; outline-offset: 2px; }
-@layer components {
-  .btn { @apply inline-block rounded-lg bg-cobalt px-5 py-2.5 font-semibold text-white transition hover:bg-cobalt-dark disabled:opacity-50; }
-  .btn-ghost { @apply inline-block rounded-lg border border-white/30 px-5 py-2.5 font-semibold text-white hover:bg-white/10; }
-  .input { @apply w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 transition focus:border-cobalt focus:outline-none focus:ring-2 focus:ring-cobalt/30; }
-  .panel { @apply rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm; }
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Global styles */
+* {
+  box-sizing: border-box;
 }
+
+html {
+  width: 100%;
+  min-width: 320px;
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-paper font-sans text-ink antialiased;
+  margin: 0;
+  width: 100%;
+  min-width: 320px;
+}
+
+/* Prevent long content from breaking layouts */
+p,
+h1,
+h2,
+h3,
+h4,
+span,
+a {
+  overflow-wrap: break-word;
+}
+
+/* Responsive images and media */
+img,
+video,
+svg {
+  max-width: 100%;
+}
+
+img {
+  height: auto;
+}
+
+/* Headings */
+h1,
+h2,
+h3 {
+  @apply font-display tracking-tight;
+}
+
+/* Form elements */
+input,
+textarea,
+select,
+button {
+  max-width: 100%;
+  font: inherit;
+}
+
+input,
+textarea,
+select {
+  min-width: 0;
+}
+
+textarea {
+  resize: vertical;
+}
+
+/* Tables */
+.table-responsive {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.table-responsive table {
+  min-width: 600px;
+  width: 100%;
+}
+
+/* Progress bar */
+progress {
+  accent-color: #2F4BFF;
+  height: 0.6rem;
+  max-width: 100%;
+}
+
+/* Keyboard accessibility */
+:focus-visible {
+  outline: 3px solid #2F4BFF;
+  outline-offset: 2px;
+}
+
+/* Custom components */
+@layer components {
+  .btn {
+    @apply inline-block rounded-lg bg-cobalt px-5 py-2.5 font-semibold text-white transition hover:bg-cobalt-dark disabled:opacity-50;
+  }
+
+  .btn-ghost {
+    @apply inline-block rounded-lg border border-white/30 px-5 py-2.5 font-semibold text-white hover:bg-white/10;
+  }
+
+  .input {
+    @apply w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 transition focus:border-cobalt focus:outline-none focus:ring-2 focus:ring-cobalt/30;
+  }
+
+  .panel {
+    @apply min-w-0 rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm;
+  }
+}
+
+/* Responsive utility classes */
+@layer utilities {
+  .responsive-container {
+    @apply w-full max-w-full px-4 sm:px-6 lg:px-8;
+  }
+
+  .responsive-grid {
+    @apply grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4;
+  }
+
+  .min-w-0 {
+    min-width: 0;
+  }
+}
+
+/* Mobile adjustments */
+@media (max-width: 640px) {
+  .panel {
+    @apply rounded-xl p-4;
+  }
+
+  .btn {
+    @apply px-4 py-2;
+  }
+
+  h1 {
+    @apply text-2xl;
+  }
+
+  h2 {
+    @apply text-xl;
+  }
+
+  h3 {
+    @apply text-lg;
+  }
+}
+
+/* Tablet adjustments */
+@media (min-width: 641px) and (max-width: 1024px) {
+  .panel {
+    @apply p-5;
+  }
+}
+
+/* Reduced motion preference */
 @media (prefers-reduced-motion: no-preference) {
-  @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
-  .rise { animation: rise .7s ease-out both; }
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  .rise {
+    animation: rise 0.7s ease-out both;
+  }
 }

@@ -137,9 +137,9 @@ export default function Mock() {
 
   if (iv) {
     return (
-      <div className="space-y-6">
+      <div className="w-full min-w-0 space-y-6">
         {/* Interview Header */}
-        <section className="rounded-2xl bg-ink p-7 text-white">
+        <section className="rounded-2xl bg-ink p-5 text-white sm:p-7">
           <button
             type="button"
             onClick={leave}
@@ -152,11 +152,11 @@ export default function Mock() {
             AI Mock Interview
           </p>
 
-          <h1 className="mt-2 text-3xl font-bold">
+          <h1 className="mt-2 text-2xl font-bold sm:text-3xl">
             {done ? 'Interview Completed' : 'Your Interview Session'}
           </h1>
 
-          <p className="mt-2 text-slate-300">
+          <p className="mt-2 text-sm leading-6 text-slate-300 sm:text-base">
             {done
               ? 'Review your answers and overall performance.'
               : 'Answer each question carefully and receive AI feedback.'}
@@ -190,18 +190,18 @@ export default function Mock() {
         {/* AI Feedback */}
         {fb && (
           <section className="panel space-y-5">
-            <div className="flex flex-wrap items-center gap-5">
+            <div className="flex flex-col items-center gap-5 sm:flex-row sm:gap-6">
               <Ring
                 value={fb.score}
                 label="Answer score"
               />
 
-              <div className="flex-1">
+              <div className="min-w-0 w-full flex-1">
                 <h2 className="text-xl font-bold text-slate-800">
                   AI Answer Feedback
                 </h2>
 
-                <p className="mt-2 leading-6 text-slate-600">
+                <p className="mt-2 break-words leading-6 text-slate-600">
                   {fb.feedback}
                 </p>
               </div>
@@ -237,7 +237,7 @@ export default function Mock() {
 
             <button
               type="button"
-              className="rounded-lg bg-cobalt px-6 py-3 font-semibold text-white transition hover:bg-blue-700"
+              className="w-full rounded-lg bg-cobalt px-6 py-3 font-semibold text-white transition hover:bg-blue-700 sm:w-auto"
               onClick={() => setFb(null)}
             >
               {done ? 'View Final Results' : 'Next Question'}
@@ -248,13 +248,13 @@ export default function Mock() {
         {/* Final Results */}
         {!fb && done && (
           <section className="space-y-5">
-            <div className="panel flex flex-wrap items-center gap-6">
+            <div className="panel flex flex-col items-center gap-5 sm:flex-row sm:gap-6">
               <Ring
                 value={iv.overallScore || 0}
                 label="Overall score"
               />
 
-              <div>
+              <div className="min-w-0 text-center sm:text-left">
                 <h2 className="text-2xl font-bold text-slate-800">
                   Congratulations!
                 </h2>
@@ -277,7 +277,7 @@ export default function Mock() {
             {questions.map((question, index) => (
               <article
                 key={question._id || index}
-                className="panel space-y-3"
+                className="panel min-w-0 space-y-3"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="text-sm font-semibold text-cobalt">
@@ -291,7 +291,7 @@ export default function Mock() {
                   )}
                 </div>
 
-                <h3 className="font-semibold text-slate-800">
+                <h3 className="break-words font-semibold text-slate-800">
                   {question.question}
                 </h3>
 
@@ -300,13 +300,13 @@ export default function Mock() {
                     Your Answer
                   </p>
 
-                  <p className="whitespace-pre-wrap text-sm leading-6 text-slate-700">
+                  <p className="whitespace-pre-wrap break-words text-sm leading-6 text-slate-700">
                     {question.answer || 'No answer recorded.'}
                   </p>
                 </div>
 
                 {question.feedback && (
-                  <p className="text-sm leading-6 text-slate-600">
+                  <p className="break-words text-sm leading-6 text-slate-600">
                     <strong>AI Feedback:</strong> {question.feedback}
                   </p>
                 )}
@@ -316,7 +316,7 @@ export default function Mock() {
             <button
               type="button"
               onClick={leave}
-              className="rounded-lg bg-cobalt px-6 py-3 font-semibold text-white transition hover:bg-blue-700"
+              className="w-full rounded-lg bg-cobalt px-6 py-3 font-semibold text-white transition hover:bg-blue-700 sm:w-auto"
             >
               Back to Interview History
             </button>
@@ -327,7 +327,7 @@ export default function Mock() {
         {!fb && !done && q && (
           <form
             onSubmit={submit}
-            className="panel space-y-5"
+            className="panel min-w-0 space-y-5"
           >
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="text-sm font-semibold text-cobalt">
@@ -350,7 +350,7 @@ export default function Mock() {
             </div>
 
             <div>
-              <h2 className="text-xl font-bold leading-8 text-slate-800">
+              <h2 className="break-words text-xl font-bold leading-8 text-slate-800">
                 {q.question}
               </h2>
 
@@ -378,14 +378,14 @@ export default function Mock() {
               />
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
               <p className="text-xs text-slate-500">
                 Your answer will be evaluated by AI.
               </p>
 
               <button
                 type="submit"
-                className="rounded-lg bg-cobalt px-6 py-3 font-semibold text-white transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60"
+                className="w-full rounded-lg bg-cobalt px-6 py-3 font-semibold text-white transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
                 disabled={busy || !answer.trim()}
               >
                 {busy ? 'Evaluating Answer...' : 'Submit Answer'}
@@ -409,7 +409,7 @@ export default function Mock() {
             <button
               type="button"
               onClick={leave}
-              className="mt-5 rounded-lg bg-cobalt px-6 py-3 font-semibold text-white"
+              className="mt-5 w-full rounded-lg bg-cobalt px-6 py-3 font-semibold text-white sm:w-auto"
             >
               Back to Interviews
             </button>
@@ -421,18 +421,18 @@ export default function Mock() {
 
   // Interview History and Start Page
   return (
-    <div className="space-y-8">
+    <div className="w-full min-w-0 space-y-8">
       {/* Header */}
-      <section className="rounded-2xl bg-ink p-8 text-white">
+      <section className="rounded-2xl bg-ink p-5 text-white sm:p-8">
         <p className="text-sm font-semibold uppercase tracking-wider text-slate-300">
           AI Interview Preparation
         </p>
 
-        <h1 className="mt-3 text-3xl font-bold md:text-4xl">
+        <h1 className="mt-3 text-2xl font-bold sm:text-4xl">
           AI Mock Interview
         </h1>
 
-        <p className="mt-3 max-w-2xl leading-7 text-slate-300">
+        <p className="mt-3 max-w-2xl text-sm leading-7 text-slate-300 sm:text-base">
           Practise real interview questions, submit your answers
           and receive AI-powered feedback to improve your
           interview performance.
@@ -442,15 +442,15 @@ export default function Mock() {
           type="button"
           disabled={busy}
           onClick={start}
-          className="mt-6 rounded-lg bg-cobalt px-6 py-3 font-semibold text-white transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60"
+          className="mt-6 w-full rounded-lg bg-cobalt px-6 py-3 font-semibold text-white transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
         >
           {busy ? 'Starting Interview...' : 'Start New Interview'}
         </button>
       </section>
 
       {/* Statistics */}
-      <section className="grid gap-4 sm:grid-cols-3">
-        <div className="panel">
+      <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="panel min-w-0">
           <p className="text-sm font-medium text-slate-500">
             Total Interviews
           </p>
@@ -460,7 +460,7 @@ export default function Mock() {
           </p>
         </div>
 
-        <div className="panel">
+        <div className="panel min-w-0">
           <p className="text-sm font-medium text-slate-500">
             Completed Interviews
           </p>
@@ -470,7 +470,7 @@ export default function Mock() {
           </p>
         </div>
 
-        <div className="panel">
+        <div className="panel min-w-0 sm:col-span-2 lg:col-span-1">
           <p className="text-sm font-medium text-slate-500">
             Average Score
           </p>
@@ -482,12 +482,12 @@ export default function Mock() {
       </section>
 
       {/* Instructions */}
-      <section className="panel">
+      <section className="panel min-w-0">
         <h2 className="text-lg font-bold text-slate-800">
           How Mock Interview Works
         </h2>
 
-        <div className="mt-4 grid gap-5 md:grid-cols-3">
+        <div className="mt-4 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
           <div>
             <span className="text-2xl">01</span>
             <h3 className="mt-2 font-bold text-slate-800">
@@ -521,8 +521,8 @@ export default function Mock() {
       </section>
 
       {/* Interview History */}
-      <section>
-        <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+      <section className="min-w-0">
+        <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <h2 className="text-xl font-bold text-slate-800">
               Interview History
@@ -537,7 +537,7 @@ export default function Mock() {
             type="button"
             onClick={loadList}
             disabled={loading}
-            className="text-sm font-semibold text-cobalt hover:underline disabled:opacity-50"
+            className="w-full text-left text-sm font-semibold text-cobalt hover:underline disabled:opacity-50 sm:w-auto sm:text-right"
           >
             Refresh History
           </button>
@@ -564,7 +564,7 @@ export default function Mock() {
               type="button"
               onClick={start}
               disabled={busy}
-              className="mt-5 rounded-lg bg-cobalt px-6 py-3 font-semibold text-white transition hover:bg-blue-700 disabled:opacity-60"
+              className="mt-5 w-full rounded-lg bg-cobalt px-6 py-3 font-semibold text-white transition hover:bg-blue-700 disabled:opacity-60 sm:w-auto"
             >
               {busy ? 'Starting...' : 'Start Your First Interview'}
             </button>
@@ -574,14 +574,14 @@ export default function Mock() {
             {list.map((interview) => (
               <article
                 key={interview._id}
-                className="panel flex flex-wrap items-center justify-between gap-4 transition hover:shadow-md"
+                className="panel flex min-w-0 flex-col items-stretch justify-between gap-4 transition hover:shadow-md sm:flex-row sm:items-center"
               >
-                <div>
+                <div className="min-w-0">
                   <p className="font-semibold text-slate-800">
                     Mock Interview
                   </p>
 
-                  <p className="mt-1 text-sm text-slate-500">
+                  <p className="mt-1 break-words text-sm text-slate-500">
                     {new Date(interview.createdAt).toLocaleString()}
                   </p>
 
@@ -608,7 +608,7 @@ export default function Mock() {
                     setFb(null);
                     setAnswer('');
                   }}
-                  className="rounded-lg border border-cobalt px-5 py-2.5 text-sm font-semibold text-cobalt transition hover:bg-blue-50 disabled:opacity-50"
+                  className="w-full shrink-0 rounded-lg border border-cobalt px-5 py-2.5 text-sm font-semibold text-cobalt transition hover:bg-blue-50 disabled:opacity-50 sm:w-auto"
                 >
                   {interview.status === 'Completed'
                     ? 'View Results'

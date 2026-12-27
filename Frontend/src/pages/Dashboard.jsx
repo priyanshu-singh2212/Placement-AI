@@ -148,11 +148,12 @@ export default function Dashboard() {
 
   if (waiting) {
     return (
-      <div className="panel">
-        <h1 className="text-2xl font-bold">
+      <div className="panel w-full min-w-0">
+        <h1 className="break-words text-xl font-bold sm:text-2xl">
           Recruiter Account Status
         </h1>
-        <p className="mt-3 text-slate-600">
+
+        <p className="mt-3 text-sm text-slate-600 sm:text-base">
           Your account is awaiting admin approval.
         </p>
       </div>
@@ -160,21 +161,21 @@ export default function Dashboard() {
   }
 
   return (
-    <div className="space-y-8">
+    <div className="min-w-0 w-full space-y-6 sm:space-y-8">
       {/* Welcome Section */}
-      <section className="relative overflow-hidden rounded-2xl bg-ink p-8 text-white">
-        <div className="relative z-10">
-          <p className="text-sm font-semibold uppercase tracking-wider text-slate-300">
+      <section className="relative min-w-0 overflow-hidden rounded-2xl bg-ink p-5 text-white sm:p-8">
+        <div className="relative z-10 min-w-0">
+          <p className="text-xs font-semibold uppercase tracking-wider text-slate-300 sm:text-sm">
             {isRecruiter
               ? 'Recruiter Dashboard'
               : `${user.role} Dashboard`}
           </p>
 
-          <h1 className="mt-3 font-display text-3xl font-bold md:text-4xl">
+          <h1 className="mt-3 break-words font-display text-2xl font-bold sm:text-3xl md:text-4xl">
             Welcome, {user.name}!
           </h1>
 
-          <p className="mt-3 max-w-2xl text-slate-300">
+          <p className="mt-3 max-w-2xl break-words text-sm leading-6 text-slate-300 sm:text-base">
             {isRecruiter
               ? 'Manage your company profile, publish job opportunities and connect with talented candidates.'
               : isStudent
@@ -183,17 +184,17 @@ export default function Dashboard() {
           </p>
 
           {isRecruiter && (
-            <div className="mt-6 flex flex-wrap gap-3">
+            <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               <Link
                 to="/recruiter/jobs"
-                className="rounded-lg bg-cobalt px-5 py-2.5 font-semibold text-white transition hover:bg-blue-700"
+                className="inline-flex w-full items-center justify-center rounded-lg bg-cobalt px-5 py-3 text-center text-sm font-semibold text-white transition hover:bg-blue-700 sm:w-auto"
               >
                 Manage Jobs
               </Link>
 
               <Link
                 to="/recruiter/company"
-                className="rounded-lg border border-white/30 px-5 py-2.5 font-semibold text-white transition hover:bg-white/10"
+                className="inline-flex w-full items-center justify-center rounded-lg border border-white/30 px-5 py-3 text-center text-sm font-semibold text-white transition hover:bg-white/10 sm:w-auto"
               >
                 Company Profile
               </Link>
@@ -201,17 +202,17 @@ export default function Dashboard() {
           )}
 
           {isStudent && (
-            <div className="mt-6 flex flex-wrap gap-3">
+            <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               <Link
                 to="/student/jobs"
-                className="rounded-lg bg-cobalt px-5 py-2.5 font-semibold text-white transition hover:bg-blue-700"
+                className="inline-flex w-full items-center justify-center rounded-lg bg-cobalt px-5 py-3 text-center text-sm font-semibold text-white transition hover:bg-blue-700 sm:w-auto"
               >
                 Explore Jobs
               </Link>
 
               <Link
                 to="/student/profile"
-                className="rounded-lg border border-white/30 px-5 py-2.5 font-semibold text-white transition hover:bg-white/10"
+                className="inline-flex w-full items-center justify-center rounded-lg border border-white/30 px-5 py-3 text-center text-sm font-semibold text-white transition hover:bg-white/10 sm:w-auto"
               >
                 Complete Profile
               </Link>
@@ -223,8 +224,8 @@ export default function Dashboard() {
       </section>
 
       {/* Statistics */}
-      <section>
-        <h2 className="mb-4 text-xl font-bold text-slate-800">
+      <section className="min-w-0">
+        <h2 className="mb-4 text-lg font-bold text-slate-800 sm:text-xl">
           {isRecruiter
             ? 'Your Job Statistics'
             : isStudent
@@ -233,25 +234,25 @@ export default function Dashboard() {
         </h2>
 
         {error ? (
-          <p role="alert" className="panel text-red-700">
+          <p role="alert" className="panel break-words text-sm text-red-700 sm:text-base">
             {error}
           </p>
         ) : !stats ? (
-          <p className="text-slate-500">
+          <p className="text-sm text-slate-500 sm:text-base">
             Loading dashboard statistics...
           </p>
         ) : (
-          <dl className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3">
+          <dl className="grid min-w-0 grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
             {Object.entries(stats).map(([label, number]) => (
               <div
                 key={label}
-                className="panel transition duration-200 hover:-translate-y-1 hover:shadow-lg"
+                className="panel min-w-0 transition duration-200 hover:-translate-y-1 hover:shadow-lg"
               >
-                <dt className="text-sm font-medium text-slate-600">
+                <dt className="break-words text-sm font-medium text-slate-600">
                   {label}
                 </dt>
 
-                <dd className="mt-2 font-display text-4xl font-bold text-cobalt">
+                <dd className="mt-2 break-words font-display text-3xl font-bold text-cobalt sm:text-4xl">
                   {label === 'Profile completion'
                     ? `${number}%`
                     : number}
@@ -259,8 +260,12 @@ export default function Dashboard() {
 
                 {label === 'Profile completion' && (
                   <div
-                    className="mt-3 h-2 overflow-hidden rounded-full bg-slate-200"
-                    aria-label={`Profile ${number}% complete`}
+                    className="mt-3 h-2 w-full overflow-hidden rounded-full bg-slate-200"
+                    role="progressbar"
+                    aria-label="Profile completion"
+                    aria-valuenow={number}
+                    aria-valuemin="0"
+                    aria-valuemax="100"
                   >
                     <div
                       className="h-full rounded-full bg-cobalt transition-all duration-500"
@@ -276,13 +281,14 @@ export default function Dashboard() {
 
       {/* AI Job Recommendations */}
       {isStudent && (
-        <section>
-          <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <h2 className="text-xl font-bold text-slate-800">
+        <section className="min-w-0">
+          <div className="mb-4 flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
+            <div className="min-w-0">
+              <h2 className="text-lg font-bold text-slate-800 sm:text-xl">
                 AI Recommended Jobs
               </h2>
-              <p className="mt-1 text-sm text-slate-600">
+
+              <p className="mt-1 text-sm leading-6 text-slate-600">
                 Job opportunities matched with your profile, skills and
                 qualifications.
               </p>
@@ -290,40 +296,40 @@ export default function Dashboard() {
 
             <Link
               to="/student/jobs"
-              className="font-semibold text-cobalt hover:underline"
+              className="inline-flex w-fit shrink-0 font-semibold text-cobalt hover:underline"
             >
               Browse all jobs
             </Link>
           </div>
 
           {recommendationsLoading ? (
-            <div className="panel text-slate-500">
+            <div className="panel text-sm text-slate-500 sm:text-base">
               Finding jobs that match your profile...
             </div>
           ) : recommendationsError ? (
-            <p role="alert" className="panel text-red-700">
+            <p role="alert" className="panel break-words text-sm text-red-700 sm:text-base">
               {recommendationsError}
             </p>
           ) : recommendations.length === 0 ? (
-            <div className="panel">
-              <h3 className="font-bold text-slate-800">
+            <div className="panel min-w-0">
+              <h3 className="break-words font-bold text-slate-800">
                 No recommendations available yet
               </h3>
 
-              <p className="mt-2 text-sm text-slate-600">
+              <p className="mt-2 text-sm leading-6 text-slate-600">
                 Complete your profile and add your skills to receive
                 relevant job recommendations.
               </p>
 
               <Link
                 to="/student/profile"
-                className="mt-4 inline-block rounded-lg bg-cobalt px-5 py-2.5 font-semibold text-white transition hover:bg-blue-700"
+                className="mt-4 inline-flex w-full items-center justify-center rounded-lg bg-cobalt px-5 py-3 text-center text-sm font-semibold text-white transition hover:bg-blue-700 sm:w-auto"
               >
                 Update Profile
               </Link>
             </div>
           ) : (
-            <div className="grid gap-4 md:grid-cols-2">
+            <div className="grid min-w-0 grid-cols-1 gap-4 lg:grid-cols-2">
               {recommendations.map((recommendation) => {
                 const job = recommendation.jobId;
 
@@ -332,26 +338,26 @@ export default function Dashboard() {
                 return (
                   <article
                     key={recommendation._id || job._id}
-                    className="panel transition duration-200 hover:-translate-y-1 hover:shadow-lg"
+                    className="panel min-w-0 transition duration-200 hover:-translate-y-1 hover:shadow-lg"
                   >
-                    <div className="flex flex-wrap items-start justify-between gap-3">
-                      <div>
-                        <h3 className="text-lg font-bold text-slate-800">
+                    <div className="flex min-w-0 flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+                      <div className="min-w-0">
+                        <h3 className="break-words text-lg font-bold text-slate-800">
                           {job.title}
                         </h3>
 
-                        <p className="mt-1 text-sm text-slate-600">
+                        <p className="mt-1 break-words text-sm text-slate-600">
                           {job.location || 'Location not specified'}
                         </p>
 
                         {job.employmentType && (
-                          <p className="mt-1 text-sm text-slate-500">
+                          <p className="mt-1 break-words text-sm text-slate-500">
                             {job.employmentType}
                           </p>
                         )}
                       </div>
 
-                      <div className="rounded-xl bg-blue-50 px-4 py-3 text-center">
+                      <div className="flex w-fit shrink-0 items-center gap-3 rounded-xl bg-blue-50 px-4 py-2 sm:flex-col sm:gap-0 sm:py-3">
                         <p className="text-2xl font-bold text-cobalt">
                           {Math.round(recommendation.matchScore || 0)}%
                         </p>
@@ -363,19 +369,19 @@ export default function Dashboard() {
                     </div>
 
                     {job.recruiterId?.name && (
-                      <p className="mt-3 text-sm text-slate-600">
+                      <p className="mt-3 break-words text-sm text-slate-600">
                         Recruiter: {job.recruiterId.name}
                       </p>
                     )}
 
                     {recommendation.explanation && (
-                      <p className="mt-3 text-sm leading-6 text-slate-700">
+                      <p className="mt-3 break-words text-sm leading-6 text-slate-700">
                         {recommendation.explanation}
                       </p>
                     )}
 
                     {recommendation.matchedSkills?.length > 0 && (
-                      <div className="mt-4">
+                      <div className="mt-4 min-w-0">
                         <p className="mb-2 text-sm font-semibold text-green-700">
                           Matching Skills
                         </p>
@@ -384,7 +390,7 @@ export default function Dashboard() {
                           {recommendation.matchedSkills.map((skill) => (
                             <span
                               key={skill}
-                              className="rounded-full bg-green-50 px-3 py-1 text-xs font-medium text-green-700"
+                              className="max-w-full break-words rounded-full bg-green-50 px-3 py-1 text-xs font-medium text-green-700"
                             >
                               {skill}
                             </span>
@@ -394,7 +400,7 @@ export default function Dashboard() {
                     )}
 
                     {recommendation.missingSkills?.length > 0 && (
-                      <div className="mt-4">
+                      <div className="mt-4 min-w-0">
                         <p className="mb-2 text-sm font-semibold text-amber-700">
                           Skills to Improve
                         </p>
@@ -403,7 +409,7 @@ export default function Dashboard() {
                           {recommendation.missingSkills.map((skill) => (
                             <span
                               key={skill}
-                              className="rounded-full bg-amber-50 px-3 py-1 text-xs font-medium text-amber-700"
+                              className="max-w-full break-words rounded-full bg-amber-50 px-3 py-1 text-xs font-medium text-amber-700"
                             >
                               {skill}
                             </span>
@@ -414,7 +420,7 @@ export default function Dashboard() {
 
                     <Link
                       to={`/student/jobs?jobId=${job._id}`}
-                      className="mt-5 inline-block rounded-lg bg-cobalt px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-700"
+                      className="mt-5 inline-flex w-full items-center justify-center rounded-lg bg-cobalt px-5 py-3 text-center text-sm font-semibold text-white transition hover:bg-blue-700 sm:w-auto"
                     >
                       View and Apply
                     </Link>
@@ -428,24 +434,24 @@ export default function Dashboard() {
 
       {/* Profile Completion */}
       {isStudent && stats && (
-        <section className="panel">
-          <h2 className="text-xl font-bold text-slate-800">
+        <section className="panel min-w-0">
+          <h2 className="text-lg font-bold text-slate-800 sm:text-xl">
             Improve Your Profile
           </h2>
 
-          <p className="mt-2 text-slate-600">
+          <p className="mt-2 text-sm leading-6 text-slate-600 sm:text-base">
             A complete profile helps recruiters understand your
             education, skills and experience.
           </p>
 
-          <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-            <p className="font-semibold text-cobalt">
+          <div className="mt-4 flex flex-col items-start justify-between gap-3 sm:flex-row sm:items-center">
+            <p className="break-words font-semibold text-cobalt">
               Your profile is {stats['Profile completion']}% complete.
             </p>
 
             <Link
               to="/student/profile"
-              className="rounded-lg bg-cobalt px-5 py-2.5 font-semibold text-white transition hover:bg-blue-700"
+              className="inline-flex w-full items-center justify-center rounded-lg bg-cobalt px-5 py-3 text-center text-sm font-semibold text-white transition hover:bg-blue-700 sm:w-auto"
             >
               Update Profile
             </Link>
@@ -455,21 +461,21 @@ export default function Dashboard() {
 
       {/* Student Quick Actions */}
       {isStudent && (
-        <section>
-          <h2 className="mb-4 text-xl font-bold text-slate-800">
+        <section className="min-w-0">
+          <h2 className="mb-4 text-lg font-bold text-slate-800 sm:text-xl">
             Quick Actions
           </h2>
 
-          <div className="grid gap-4 md:grid-cols-3">
+          <div className="grid min-w-0 grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             <Link
               to="/student/profile"
-              className="panel transition duration-200 hover:-translate-y-1 hover:shadow-lg"
+              className="panel min-w-0 transition duration-200 hover:-translate-y-1 hover:shadow-lg"
             >
-              <h3 className="text-lg font-bold text-slate-800">
+              <h3 className="break-words text-lg font-bold text-slate-800">
                 My Profile
               </h3>
 
-              <p className="mt-2 text-sm text-slate-600">
+              <p className="mt-2 text-sm leading-6 text-slate-600">
                 Update your personal details, skills, education and
                 resume.
               </p>
@@ -477,26 +483,26 @@ export default function Dashboard() {
 
             <Link
               to="/student/jobs"
-              className="panel transition duration-200 hover:-translate-y-1 hover:shadow-lg"
+              className="panel min-w-0 transition duration-200 hover:-translate-y-1 hover:shadow-lg"
             >
-              <h3 className="text-lg font-bold text-slate-800">
+              <h3 className="break-words text-lg font-bold text-slate-800">
                 Browse Jobs
               </h3>
 
-              <p className="mt-2 text-sm text-slate-600">
+              <p className="mt-2 text-sm leading-6 text-slate-600">
                 Explore available job opportunities and apply.
               </p>
             </Link>
 
             <Link
               to="/student/applications"
-              className="panel transition duration-200 hover:-translate-y-1 hover:shadow-lg"
+              className="panel min-w-0 transition duration-200 hover:-translate-y-1 hover:shadow-lg"
             >
-              <h3 className="text-lg font-bold text-slate-800">
+              <h3 className="break-words text-lg font-bold text-slate-800">
                 My Applications
               </h3>
 
-              <p className="mt-2 text-sm text-slate-600">
+              <p className="mt-2 text-sm leading-6 text-slate-600">
                 Check your submitted applications and their status.
               </p>
             </Link>
@@ -506,47 +512,47 @@ export default function Dashboard() {
 
       {/* Recruiter Quick Actions */}
       {isRecruiter && (
-        <section>
-          <h2 className="mb-4 text-xl font-bold text-slate-800">
+        <section className="min-w-0">
+          <h2 className="mb-4 text-lg font-bold text-slate-800 sm:text-xl">
             Quick Actions
           </h2>
 
-          <div className="grid gap-4 md:grid-cols-3">
+          <div className="grid min-w-0 grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             <Link
               to="/recruiter/jobs"
-              className="panel transition duration-200 hover:-translate-y-1 hover:shadow-lg"
+              className="panel min-w-0 transition duration-200 hover:-translate-y-1 hover:shadow-lg"
             >
-              <h3 className="text-lg font-bold text-slate-800">
+              <h3 className="break-words text-lg font-bold text-slate-800">
                 Manage Jobs
               </h3>
 
-              <p className="mt-2 text-sm text-slate-600">
+              <p className="mt-2 text-sm leading-6 text-slate-600">
                 Create, update and manage your job openings.
               </p>
             </Link>
 
             <Link
               to="/recruiter/company"
-              className="panel transition duration-200 hover:-translate-y-1 hover:shadow-lg"
+              className="panel min-w-0 transition duration-200 hover:-translate-y-1 hover:shadow-lg"
             >
-              <h3 className="text-lg font-bold text-slate-800">
+              <h3 className="break-words text-lg font-bold text-slate-800">
                 Company Profile
               </h3>
 
-              <p className="mt-2 text-sm text-slate-600">
+              <p className="mt-2 text-sm leading-6 text-slate-600">
                 View and update your company information.
               </p>
             </Link>
 
             <Link
               to="/recruiter/jobs"
-              className="panel transition duration-200 hover:-translate-y-1 hover:shadow-lg"
+              className="panel min-w-0 transition duration-200 hover:-translate-y-1 hover:shadow-lg"
             >
-              <h3 className="text-lg font-bold text-slate-800">
+              <h3 className="break-words text-lg font-bold text-slate-800">
                 View Job Postings
               </h3>
 
-              <p className="mt-2 text-sm text-slate-600">
+              <p className="mt-2 text-sm leading-6 text-slate-600">
                 Review your published job opportunities.
               </p>
             </Link>

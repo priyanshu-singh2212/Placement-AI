@@ -1,4 +1,3 @@
-
 import Ring from '../../components/Ring';
 import useAI from '../../components/useAI';
 
@@ -12,7 +11,7 @@ const List = ({ title, items, color = 'slate' }) => {
   };
 
   return (
-    <section className="panel">
+    <section className="panel min-w-0">
       <h3 className="text-lg font-bold text-slate-800">
         {title}
       </h3>
@@ -22,10 +21,10 @@ const List = ({ title, items, color = 'slate' }) => {
           {items.map((item, index) => (
             <li
               key={index}
-              className={`flex items-start gap-3 rounded-lg border p-3 text-sm leading-6 ${colors[color] || colors.slate}`}
+              className={`flex min-w-0 items-start gap-3 rounded-lg border p-3 text-sm leading-6 break-words ${colors[color] || colors.slate}`}
             >
-              <span className="mt-0.5 font-bold">✓</span>
-              <span>{item}</span>
+              <span className="mt-0.5 shrink-0 font-bold">✓</span>
+              <span className="min-w-0 break-words">{item}</span>
             </li>
           ))}
         </ul>
@@ -55,8 +54,8 @@ export default function Analysis() {
 
   if (loading) {
     return (
-      <div className="panel py-12 text-center">
-        <p className="text-slate-600">
+      <div className="panel py-10 text-center sm:py-12">
+        <p className="text-sm text-slate-600 sm:text-base">
           Loading your resume analysis...
         </p>
       </div>
@@ -66,39 +65,44 @@ export default function Analysis() {
   const score = Number(a?.atsScore) || 0;
 
   return (
-    <div className="space-y-8">
+    <div className="mx-auto w-full max-w-6xl min-w-0 space-y-6 sm:space-y-8">
+
       {/* Header */}
-      <section className="rounded-2xl bg-ink p-8 text-white">
-        <p className="text-sm font-semibold uppercase tracking-wider text-slate-300">
-          AI Career Preparation
-        </p>
+      <section className="relative overflow-hidden rounded-xl bg-ink p-5 text-white sm:rounded-2xl sm:p-8">
+        <div className="relative z-10">
+          <p className="text-xs font-semibold uppercase tracking-wider text-slate-300 sm:text-sm">
+            AI Career Preparation
+          </p>
 
-        <h1 className="mt-3 text-3xl font-bold md:text-4xl">
-          AI Resume Analysis
-        </h1>
+          <h1 className="mt-3 text-2xl font-bold sm:text-3xl md:text-4xl">
+            AI Resume Analysis
+          </h1>
 
-        <p className="mt-3 max-w-2xl leading-7 text-slate-300">
-          Understand how your resume performs, identify your
-          strengths and discover areas where you can improve
-          your chances of getting shortlisted.
-        </p>
+          <p className="mt-3 max-w-2xl text-sm leading-6 text-slate-300 sm:text-base sm:leading-7">
+            Understand how your resume performs, identify your
+            strengths and discover areas where you can improve
+            your chances of getting shortlisted.
+          </p>
 
-        <button
-          type="button"
-          className="mt-6 rounded-lg bg-cobalt px-6 py-3 font-semibold text-white transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60"
-          disabled={busy}
-          onClick={run}
-        >
-          {busy
-            ? 'Analysing your resume...'
-            : a
-              ? 'Analyse Resume Again'
-              : 'Analyse My Resume'}
-        </button>
+          <button
+            type="button"
+            className="mt-5 w-full rounded-lg bg-cobalt px-5 py-3 text-sm font-semibold text-white transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60 sm:mt-6 sm:w-auto sm:px-6 sm:text-base"
+            disabled={busy}
+            onClick={run}
+          >
+            {busy
+              ? 'Analysing your resume...'
+              : a
+                ? 'Analyse Resume Again'
+                : 'Analyse My Resume'}
+          </button>
+        </div>
+
+        <div className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-cobalt/20 blur-3xl sm:h-64 sm:w-64" />
       </section>
 
       {/* Instructions */}
-      <section className="rounded-xl border border-blue-100 bg-blue-50 p-5">
+      <section className="rounded-xl border border-blue-100 bg-blue-50 p-4 sm:p-5">
         <h2 className="font-bold text-slate-800">
           Before You Start
         </h2>
@@ -112,12 +116,12 @@ export default function Analysis() {
 
       {/* Empty State */}
       {!a && !busy && (
-        <section className="panel py-12 text-center">
+        <section className="panel py-10 text-center sm:py-12">
           <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-blue-50 text-2xl">
             📄
           </div>
 
-          <h2 className="mt-4 text-xl font-bold text-slate-800">
+          <h2 className="mt-4 text-lg font-bold text-slate-800 sm:text-xl">
             Your Resume Analysis Awaits
           </h2>
 
@@ -147,27 +151,29 @@ export default function Analysis() {
         <>
           {/* ATS Score */}
           <section className="panel">
-            <div className="flex flex-wrap items-center gap-6">
-              <Ring
-                value={score}
-                label="ATS Score"
-              />
+            <div className="flex min-w-0 flex-col items-center gap-5 sm:flex-row sm:items-center sm:gap-6">
+              <div className="shrink-0">
+                <Ring
+                  value={score}
+                  label="ATS Score"
+                />
+              </div>
 
-              <div className="min-w-0 flex-1">
+              <div className="w-full min-w-0 text-center sm:flex-1 sm:text-left">
                 <p className="text-sm font-semibold uppercase tracking-wide text-cobalt">
                   Resume Performance
                 </p>
 
-                <h2 className="mt-2 text-2xl font-bold text-slate-800">
+                <h2 className="mt-2 text-xl font-bold text-slate-800 sm:text-2xl">
                   {getScoreLabel(score)}
                 </h2>
 
-                <p className="mt-3 leading-7 text-slate-600">
+                <p className="mt-3 break-words text-sm leading-6 text-slate-600 sm:text-base sm:leading-7">
                   {a.summary || 'Your resume analysis is ready.'}
                 </p>
 
                 {a.analyzedAt && (
-                  <p className="mt-3 text-sm text-slate-500">
+                  <p className="mt-3 text-xs text-slate-500 sm:text-sm">
                     Analysed on{' '}
                     {new Date(a.analyzedAt).toLocaleString()}
                   </p>
@@ -179,7 +185,7 @@ export default function Analysis() {
           {/* Skills */}
           <section>
             <div className="mb-4">
-              <h2 className="text-xl font-bold text-slate-800">
+              <h2 className="text-lg font-bold text-slate-800 sm:text-xl">
                 Skills Assessment
               </h2>
 
@@ -188,7 +194,7 @@ export default function Analysis() {
               </p>
             </div>
 
-            <div className="grid gap-4 md:grid-cols-2">
+            <div className="grid min-w-0 grid-cols-1 gap-4 md:grid-cols-2">
               <List
                 title="Technical Skills"
                 items={a.technicalSkills}
@@ -206,7 +212,7 @@ export default function Analysis() {
           {/* Strengths and Weaknesses */}
           <section>
             <div className="mb-4">
-              <h2 className="text-xl font-bold text-slate-800">
+              <h2 className="text-lg font-bold text-slate-800 sm:text-xl">
                 Resume Evaluation
               </h2>
 
@@ -215,7 +221,7 @@ export default function Analysis() {
               </p>
             </div>
 
-            <div className="grid gap-4 md:grid-cols-2">
+            <div className="grid min-w-0 grid-cols-1 gap-4 md:grid-cols-2">
               <List
                 title="Your Strengths"
                 items={a.strengths}
@@ -249,7 +255,7 @@ export default function Analysis() {
           </section>
 
           {/* Footer */}
-          <section className="rounded-xl border border-blue-100 bg-blue-50 p-5">
+          <section className="rounded-xl border border-blue-100 bg-blue-50 p-4 sm:p-5">
             <h3 className="font-bold text-slate-800">
               Keep Improving Your Resume
             </h3>

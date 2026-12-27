@@ -1,3 +1,4 @@
+
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import toast from 'react-hot-toast';
@@ -54,10 +55,7 @@ function JobForm({ job, onSaved, onCancel }) {
       return;
     }
 
-    if (
-      values.applicationDeadline &&
-      values.applicationDeadline < today
-    ) {
+    if (values.applicationDeadline && values.applicationDeadline < today) {
       toast.error('Application deadline cannot be in the past.');
       return;
     }
@@ -106,7 +104,7 @@ function JobForm({ job, onSaved, onCancel }) {
   };
 
   const field = (label, key, type = 'text', required = false) => (
-    <label className="block">
+    <label className="block min-w-0">
       <span className="text-sm font-semibold text-slate-700">
         {label}{required ? ' *' : ''}
       </span>
@@ -124,31 +122,33 @@ function JobForm({ job, onSaved, onCancel }) {
   );
 
   return (
-    <form onSubmit={submit} className="space-y-6">
-      <section className="rounded-2xl bg-ink p-7 text-white">
-        <p className="text-sm font-semibold uppercase tracking-wider text-slate-300">
+    <form onSubmit={submit} className="w-full min-w-0 space-y-5 sm:space-y-6">
+      {/* Form Header */}
+      <section className="min-w-0 rounded-2xl bg-ink p-5 text-white sm:p-7">
+        <p className="text-xs font-semibold uppercase tracking-wider text-slate-300 sm:text-sm">
           Recruiter Workspace
         </p>
 
-        <h1 className="mt-3 text-3xl font-bold">
+        <h1 className="mt-3 text-2xl font-bold sm:text-3xl">
           {job ? 'Edit Job Posting' : 'Create a New Job'}
         </h1>
 
-        <p className="mt-2 text-slate-300">
+        <p className="mt-2 text-sm text-slate-300 sm:text-base">
           Provide accurate information to attract suitable candidates.
         </p>
       </section>
 
-      <section className="panel space-y-5">
-        <h2 className="text-xl font-bold text-slate-800">
+      {/* Job Details */}
+      <section className="panel min-w-0 space-y-5 p-4 sm:p-6">
+        <h2 className="text-lg font-bold text-slate-800 sm:text-xl">
           Basic Job Information
         </h2>
 
-        <div className="grid gap-5 md:grid-cols-2">
+        <div className="grid min-w-0 grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5">
           {field('Job Title', 'title', 'text', true)}
           {field('Job Location', 'location', 'text', true)}
 
-          <label className="block">
+          <label className="block min-w-0">
             <span className="text-sm font-semibold text-slate-700">
               Employment Type
             </span>
@@ -163,7 +163,7 @@ function JobForm({ job, onSaved, onCancel }) {
             </select>
           </label>
 
-          <label className="block">
+          <label className="block min-w-0">
             <span className="text-sm font-semibold text-slate-700">
               Job Status
             </span>
@@ -186,7 +186,7 @@ function JobForm({ job, onSaved, onCancel }) {
           {field('Application Deadline', 'applicationDeadline', 'date')}
         </div>
 
-        <label className="block">
+        <label className="block min-w-0">
           <span className="text-sm font-semibold text-slate-700">
             Job Description *
           </span>
@@ -200,14 +200,15 @@ function JobForm({ job, onSaved, onCancel }) {
           />
         </label>
 
-        <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-slate-200 p-4">
+        {/* Resume Requirement */}
+        <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-slate-200 p-3 sm:p-4">
           <input
             type="checkbox"
-            className="mt-1 h-4 w-4"
+            className="mt-1 h-4 w-4 shrink-0"
             checked={values.resumeRequired}
             onChange={(event) => update('resumeRequired', event.target.checked)}
           />
-          <span>
+          <span className="min-w-0">
             <span className="block font-semibold text-slate-800">
               Resume is compulsory
             </span>
@@ -217,15 +218,16 @@ function JobForm({ job, onSaved, onCancel }) {
           </span>
         </label>
 
-        <div className="flex flex-wrap gap-3 border-t border-slate-200 pt-5">
-          <button className="btn" disabled={busy}>
+        {/* Form Actions */}
+        <div className="flex flex-col gap-3 border-t border-slate-200 pt-5 sm:flex-row sm:flex-wrap">
+          <button className="btn w-full sm:w-auto" disabled={busy}>
             {busy ? 'Saving...' : job ? 'Save Changes' : 'Publish Job'}
           </button>
 
           <button
             type="button"
             onClick={onCancel}
-            className="rounded-lg border border-slate-300 px-5 py-2.5 font-semibold text-slate-700 hover:bg-slate-100"
+            className="w-full rounded-lg border border-slate-300 px-5 py-2.5 font-semibold text-slate-700 hover:bg-slate-100 sm:w-auto"
           >
             Cancel
           </button>
@@ -295,61 +297,71 @@ export default function MyJobs() {
   };
 
   return (
-    <div className="space-y-6">
-      <section className="flex flex-wrap items-center justify-between gap-4 rounded-2xl bg-ink p-7 text-white">
-        <div>
-          <p className="text-sm font-semibold uppercase tracking-wider text-slate-300">
+    <div className="w-full min-w-0 space-y-5 sm:space-y-6">
+      {/* Page Header */}
+      <section className="flex min-w-0 flex-col gap-5 rounded-2xl bg-ink p-5 text-white sm:flex-row sm:items-center sm:justify-between sm:p-7">
+        <div className="min-w-0">
+          <p className="text-xs font-semibold uppercase tracking-wider text-slate-300 sm:text-sm">
             Recruiter Workspace
           </p>
-          <h1 className="mt-3 text-3xl font-bold">My Job Postings</h1>
-          <p className="mt-2 text-slate-300">
+          <h1 className="mt-3 text-2xl font-bold sm:text-3xl">
+            My Job Postings
+          </h1>
+          <p className="mt-2 text-sm text-slate-300 sm:text-base">
             Create and manage your company's job opportunities.
           </p>
         </div>
 
         <button
-          className="rounded-lg bg-cobalt px-5 py-3 font-semibold text-white hover:bg-blue-700"
+          className="w-full shrink-0 rounded-lg bg-cobalt px-5 py-3 font-semibold text-white hover:bg-blue-700 sm:w-auto"
           onClick={() => setForm('new')}
         >
           + Post a Job
         </button>
       </section>
 
-      <div className="grid gap-4 sm:grid-cols-3">
-        <div className="panel">
+      {/* Statistics */}
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 sm:gap-4">
+        <div className="panel min-w-0 p-4 sm:p-5">
           <p className="text-sm text-slate-500">Total Jobs</p>
-          <p className="mt-2 text-3xl font-bold text-cobalt">{jobs.length}</p>
+          <p className="mt-2 text-2xl font-bold text-cobalt sm:text-3xl">
+            {jobs.length}
+          </p>
         </div>
 
-        <div className="panel">
+        <div className="panel min-w-0 p-4 sm:p-5">
           <p className="text-sm text-slate-500">Open Jobs</p>
-          <p className="mt-2 text-3xl font-bold text-green-600">
+          <p className="mt-2 text-2xl font-bold text-green-600 sm:text-3xl">
             {jobs.filter((job) => job.status === 'Open').length}
           </p>
         </div>
 
-        <div className="panel">
+        <div className="panel min-w-0 p-4 sm:p-5">
           <p className="text-sm text-slate-500">Closed Jobs</p>
-          <p className="mt-2 text-3xl font-bold text-red-600">
+          <p className="mt-2 text-2xl font-bold text-red-600 sm:text-3xl">
             {jobs.filter((job) => job.status === 'Closed').length}
           </p>
         </div>
       </div>
 
-      <section className="space-y-4">
-        <h2 className="text-xl font-bold text-slate-800">
+      {/* Job Listings */}
+      <section className="min-w-0 space-y-4">
+        <h2 className="text-lg font-bold text-slate-800 sm:text-xl">
           Your Job Listings
         </h2>
 
         {!jobs.length && (
-          <div className="panel py-12 text-center">
-            <h3 className="text-xl font-bold text-slate-800">
+          <div className="panel py-10 text-center sm:py-12">
+            <h3 className="text-lg font-bold text-slate-800 sm:text-xl">
               No jobs posted yet
             </h3>
-            <p className="mt-2 text-slate-500">
+            <p className="mt-2 text-sm text-slate-500">
               Start by publishing your first job opportunity.
             </p>
-            <button className="btn mt-5" onClick={() => setForm('new')}>
+            <button
+              className="btn mt-5 w-full sm:w-auto"
+              onClick={() => setForm('new')}
+            >
               Post Your First Job
             </button>
           </div>
@@ -358,21 +370,21 @@ export default function MyJobs() {
         {jobs.map((job) => (
           <article
             key={job._id}
-            className="panel space-y-4 transition hover:shadow-md"
+            className="panel min-w-0 space-y-4 p-4 transition hover:shadow-md sm:p-6"
           >
-            <div className="flex flex-wrap items-start justify-between gap-4">
-              <div>
-                <h3 className="text-xl font-bold text-slate-800">
+            <div className="flex min-w-0 flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+              <div className="min-w-0">
+                <h3 className="break-words text-lg font-bold text-slate-800 sm:text-xl">
                   {job.title}
                 </h3>
 
-                <p className="mt-1 text-sm text-slate-500">
+                <p className="mt-1 break-words text-sm text-slate-500">
                   {job.location} · {job.employmentType}
                 </p>
               </div>
 
               <span
-                className={`rounded-full px-3 py-1 text-sm font-semibold ${
+                className={`w-fit shrink-0 rounded-full px-3 py-1 text-xs font-semibold sm:text-sm ${
                   statusStyle[job.status] || statusStyle.Draft
                 }`}
               >
@@ -385,7 +397,7 @@ export default function MyJobs() {
                 {job.requiredSkills.map((skill) => (
                   <span
                     key={skill}
-                    className="rounded-full bg-blue-50 px-3 py-1 text-xs font-medium text-blue-700"
+                    className="max-w-full break-words rounded-full bg-blue-50 px-3 py-1 text-xs font-medium text-blue-700"
                   >
                     {skill}
                   </span>
@@ -393,12 +405,12 @@ export default function MyJobs() {
               </div>
             )}
 
-            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-4">
+            <div className="flex min-w-0 flex-col gap-3 border-t border-slate-100 pt-4 sm:flex-row sm:items-center sm:justify-between">
               <p className="text-sm text-slate-500">
                 Resume: {job.resumeRequired ? 'Required' : 'Optional'}
               </p>
 
-              <div className="flex flex-wrap gap-4 text-sm font-semibold">
+              <div className="flex flex-wrap gap-x-5 gap-y-3 text-sm font-semibold">
                 <Link
                   className="text-cobalt hover:underline"
                   to={`/recruiter/jobs/${job._id}/applicants`}

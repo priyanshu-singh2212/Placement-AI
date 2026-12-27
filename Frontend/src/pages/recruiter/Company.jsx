@@ -1,3 +1,4 @@
+
 import { useEffect, useState } from 'react';
 import toast from 'react-hot-toast';
 import API, { errorText } from '../../services/api';
@@ -108,7 +109,7 @@ export default function Company() {
   };
 
   const field = (label, key, options = {}) => (
-    <label className="block">
+    <label className="block min-w-0">
       <span className="text-sm font-semibold text-slate-700">
         {label}{options.required ? ' *' : ''}
       </span>
@@ -136,7 +137,7 @@ export default function Company() {
   if (!profile) {
     return (
       <div className="panel">
-        <p className="text-red-600">
+        <p className="text-sm text-red-600">
           Unable to load your company profile. Please refresh the page.
         </p>
       </div>
@@ -144,25 +145,30 @@ export default function Company() {
   }
 
   return (
-    <div className="space-y-6">
-      <section className="rounded-2xl bg-ink p-7 text-white">
-        <p className="text-sm font-semibold uppercase tracking-wider text-slate-300">
+    <div className="w-full min-w-0 space-y-5 sm:space-y-6">
+      {/* Page Header */}
+      <section className="min-w-0 rounded-2xl bg-ink p-5 text-white sm:p-7">
+        <p className="text-xs font-semibold uppercase tracking-wider text-slate-300 sm:text-sm">
           Recruiter Workspace
         </p>
 
-        <h1 className="mt-3 font-display text-3xl font-bold">
+        <h1 className="mt-3 font-display text-2xl font-bold sm:text-3xl">
           Company Profile
         </h1>
 
-        <p className="mt-3 max-w-2xl text-slate-300">
+        <p className="mt-3 max-w-2xl break-words text-sm text-slate-300 sm:text-base">
           Manage your company information and keep your recruiter profile
           updated for students and administrators.
         </p>
       </section>
 
-      <form onSubmit={saveProfile} className="panel space-y-7">
+      {/* Profile Form */}
+      <form
+        onSubmit={saveProfile}
+        className="panel min-w-0 space-y-6 p-4 sm:space-y-7 sm:p-6"
+      >
         <div>
-          <h2 className="text-xl font-bold text-slate-800">
+          <h2 className="text-lg font-bold text-slate-800 sm:text-xl">
             Basic Company Information
           </h2>
           <p className="mt-1 text-sm text-slate-500">
@@ -170,7 +176,8 @@ export default function Company() {
           </p>
         </div>
 
-        <div className="grid gap-5 md:grid-cols-2">
+        {/* Company Fields */}
+        <div className="grid min-w-0 grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5">
           {field('Company Name', 'companyName', {
             required: true,
             placeholder: 'Enter your company name',
@@ -203,7 +210,7 @@ export default function Company() {
             placeholder: 'https://linkedin.com/in/your-profile',
           })}
 
-          <label className="block">
+          <label className="block min-w-0">
             <span className="text-sm font-semibold text-slate-700">
               Company Size
             </span>
@@ -224,8 +231,9 @@ export default function Company() {
           </label>
         </div>
 
-        <div className="border-t border-slate-200 pt-6">
-          <h2 className="text-xl font-bold text-slate-800">
+        {/* Company Description */}
+        <div className="border-t border-slate-200 pt-5 sm:pt-6">
+          <h2 className="text-lg font-bold text-slate-800 sm:text-xl">
             Company Description
           </h2>
 
@@ -233,7 +241,7 @@ export default function Company() {
             Tell students and administrators about your organization.
           </p>
 
-          <label className="mt-4 block">
+          <label className="mt-4 block min-w-0">
             <span className="text-sm font-semibold text-slate-700">
               About Your Company
             </span>
@@ -253,12 +261,17 @@ export default function Company() {
           </label>
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-4 border-t border-slate-200 pt-6">
-          <p className="text-sm text-slate-500">
+        {/* Save Button */}
+        <div className="flex min-w-0 flex-col gap-3 border-t border-slate-200 pt-5 sm:flex-row sm:items-center sm:justify-between sm:pt-6">
+          <p className="text-xs text-slate-500 sm:text-sm">
             Fields marked with * are required.
           </p>
 
-          <button type="submit" className="btn" disabled={busy}>
+          <button
+            type="submit"
+            className="btn w-full sm:w-auto"
+            disabled={busy}
+          >
             {busy ? 'Saving Changes...' : 'Save Company Profile'}
           </button>
         </div>
